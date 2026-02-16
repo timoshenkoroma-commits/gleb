@@ -1,183 +1,571 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Глеб Иванов — Проектирование мебели на заказ</title>
-  <style>
-    /* СБОРНАЯ СТИЛИСТИКА */
-    body {
-      font-family: 'Inter', sans-serif;
-      margin: 0;
-      color: #333;
-      line-height: 1.6;
-    }
-    header {
-      background: #f8f8f8;
-      padding: 40px 20px;
-      text-align: center;
-    }
-    header h1 {
-      font-size: 2.8rem;
-      margin: 0;
-    }
-    header p {
-      font-size: 1.2rem;
-      color: #555;
-    }
-    nav {
-      margin-top: 20px;
-    }
-    nav a {
-      margin: 0 12px;
-      color: #333;
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .hero {
-      background-image: url('hero-furniture.jpg');
-      background-size: cover;
-      background-position: center;
-      height: 450px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.4);
-      font-size: 2.4rem;
-    }
-    .section {
-      padding: 60px 20px;
-      max-width: 1200px;
-      margin: auto;
-    }
-    .services, .portfolio {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-    .card {
-      border: 1px solid #eee;
-      border-radius: 8px;
-      padding: 20px;
-      overflow: hidden;
-      transition: .3s ease;
-    }
-    .card:hover {
-      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
-    }
-    .card img {
-      width: 100%;
-      border-radius: 6px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 12px 24px;
-      background: #333;
-      color: white;
-      border-radius: 6px;
-      text-decoration: none;
-      margin-top: 10px;
-      transition: .2s;
-    }
-    .btn:hover {
-      background: #555;
-    }
-    footer {
-      text-align: center;
-      padding: 24px;
-      background: #f1f1f1;
-      margin-top: 40px;
-    }
-    /* Форма */
-    .form-group {
-      margin-bottom: 16px;
-    }
-    .form-group input, .form-group textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      font-size: 1rem;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Глеб Иванов — проектирование корпусной мебели</title>
+    <style>
+        /* Стили и переменные */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #fcfaf7;
+            --text: #2e2a24;
+            --accent: #9b7b5e;       /* тёплый древесный */
+            --light-accent: #e7dfd7;
+            --white: #ffffff;
+            --shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+            --border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Типографика */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .section {
+            padding: 80px 0;
+            border-bottom: var(--border);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        /* Шапка */
+        .navbar {
+            padding: 20px 0;
+            background-color: var(--bg);
+            border-bottom: var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            background-color: rgba(252, 250, 247, 0.9);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 48px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            background-color: var(--text);
+            color: white;
+            padding: 12px 32px;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text);
+            border: 1px solid var(--text);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text);
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 60px 0 40px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #5f5b55;
+            margin: 24px 0 32px;
+        }
+
+        .hero-image {
+            background-color: var(--light-accent);
+            border-radius: 30px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="%239b7b5e" stroke-width="1"><path d="M4 4h16v16H4z"/><path d="M9 9h6v6H9z"/><path d="M9 4v5"/><path d="M15 4v5"/><path d="M4 9h5"/><path d="M4 15h5"/><path d="M20 9h-5"/><path d="M20 15h-5"/><path d="M9 20v-5"/><path d="M15 20v-5"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 100px;
+        }
+
+        /* Особенности */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #5f5b55;
+        }
+
+        /* Стоимость */
+        .price-block {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+
+        .price-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+            margin: 30px 0;
+        }
+
+        .price-col {
+            flex: 1 1 250px;
+        }
+
+        .price-col h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--light-accent);
+            padding-bottom: 8px;
+        }
+
+        .price-list {
+            list-style: none;
+        }
+
+        .price-list li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .price-list li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .price-tag {
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin: 10px 0;
+        }
+
+        .price-note {
+            font-size: 0.9rem;
+            color: #7a7670;
+            margin-top: 20px;
+        }
+
+        /* Варианты работы */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .option-card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .option-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--light-accent);
+            color: var(--text);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* Портфолио */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .portfolio-item {
+            background-color: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 260px;
+            background-color: #ddd9d0;
+            background-size: cover;
+            background-position: center;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="%239b7b5e" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>');
+            background-repeat: repeat;
+            background-size: 40px;
+        }
+
+        .portfolio-info {
+            padding: 20px;
+        }
+
+        .portfolio-info h3 {
+            margin-bottom: 6px;
+        }
+
+        .portfolio-info p {
+            color: #6b6761;
+            font-size: 0.95rem;
+        }
+
+        /* Как заказать */
+        .order-steps {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+
+        .order-steps ol {
+            margin-left: 20px;
+            font-size: 1.1rem;
+        }
+
+        .order-steps li {
+            margin-bottom: 16px;
+        }
+
+        /* Контакты */
+        .contact-info {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-email {
+            font-size: 2rem;
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .contact-email:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        .contact-social {
+            margin-top: 30px;
+        }
+
+        /* Футер */
+        .footer {
+            padding: 40px 0;
+            text-align: center;
+            color: #7a7670;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 800px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Для мобильных нужно добавить бургер, но в рамках примера упрощаем */
+            .features { grid-template-columns: 1fr; }
+            .options-grid { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .price-row { flex-direction: column; gap: 20px; }
+        }
+    </style>
 </head>
 <body>
-
-  <!-- Шапка -->
-  <header>
-    <h1>Глеб Иванов</h1>
-    <p>Проектирование мебели по вашим размерам и планировке интерьера</p>
-    <nav>
-      <a href="#services">Услуги</a>
-      <a href="#portfolio">Портфолио</a>
-      <a href="#contact">Контакты</a>
+    <!-- Шапка -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Глеб<span> Иванов</span></a>
+            <div class="nav-links">
+                <a href="#about">Обо мне</a>
+                <a href="#price">Стоимость</a>
+                <a href="#options">Варианты</a>
+                <a href="#portfolio">Портфолио</a>
+                <a href="#contact">Контакты</a>
+            </div>
+        </div>
     </nav>
-  </header>
 
-  <!-- Велкам (герой) -->
-  <div class="hero">
-    Я создаю мебель, которая идеально вписывается в ваш дом.
-  </div>
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Проектирую корпусную мебель <br>в Базис-Мебельщик</h1>
+                <p>Шкафы, гардеробные, кухни, тумбы — по вашим размерам. Делаю конструкцию продуманной и собираемой, чтобы без сюрпризов.</p>
+                <a href="#contact" class="btn">Обсудить проект</a>
+            </div>
+            <div class="hero-image">
+                <!-- Здесь будет ваше фото -->
+            </div>
+        </div>
+    </section>
 
-  <!-- Услуги -->
-  <section id="services" class="section">
-    <h2>Что я делаю</h2>
-    <div class="services">
-      <div class="card">
-        <img src="service1.jpg" alt="Проект кухни">
-        <h3>Проект кухни</h3>
-        <p>Индивидуальные проекты кухонных гарнитуров — эргономично и стильно.</p>
-      </div>
-      <div class="card">
-        <img src="service2.jpg" alt="Шкафы и гардеробы">
-        <h3>Шкафы и гардеробы</h3>
-        <p>Оптимальные решения хранения с учётом ваших размеров.</p>
-      </div>
-      <div class="card">
-        <img src="service3.jpg" alt="Детали под заказ">
-        <h3>Детали под заказ</h3>
-        <p>От журнальных столиков до винных стеллажей — все детали под ваши задачи.</p>
-      </div>
-    </div>
-  </section>
+    <!-- Коротко о подходе -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2>Продуманная конструкция — моя основа</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <h3>✅ Что входит</h3>
+                    <p>Проект по согласованному ТЗ (под ваши размеры/нишу). Проработка конструкции: логика сборки, удобство, адекватные стыки и крепёж. Подбор материалов и фурнитуры под бюджет.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔩 Материалы и фурнитура</h3>
+                    <p>ЛДСП Egger (по умолчанию), фурнитура Hettich (по умолчанию). Эконом-вариант фурнитуры — обсуждаем отдельно.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>✏️ Правки и срочность</h3>
+                    <p>1–2 раунда небольших правок — включены, дальше — по договорённости. Срочно: +20–50% (зависит от дедлайна).</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <!-- Портфолио -->
-  <section id="portfolio" class="section" style="background:#fafafa;">
-    <h2>Портфолио</h2>
-    <div class="portfolio">
-      <div class="card">
-        <img src="case1.jpg" alt="Проект 1">
-      </div>
-      <div class="card">
-        <img src="case2.jpg" alt="Проект 2">
-      </div>
-      <div class="card">
-        <img src="case3.jpg" alt="Проект 3">
-      </div>
-    </div>
-  </section>
+    <!-- Стоимость проектирования -->
+    <section class="section" id="price">
+        <div class="container">
+            <h2>Стоимость проектирования</h2>
+            <div class="price-block">
+                <div class="price-tag">от 3 500 ₽</div>
+                <p>Минимальный заказ. Точная стоимость зависит от объёма (количество модулей/деталей), сложности фурнитуры и срочности.</p>
+                
+                <div class="price-row">
+                    <div class="price-col">
+                        <h4>Ориентиры по расчёту</h4>
+                        <ul class="price-list">
+                            <li><strong>Простые изделия</strong> (тумба/небольшой шкаф) — обычно от 3 500 ₽</li>
+                            <li><strong>Средние проекты</strong> (шкаф/гардеробная/несколько модулей) — обычно от 5 000–12 000 ₽</li>
+                            <li><strong>Сложные проекты</strong> (много ящиков/механизмы/нестандарт) — обычно от 12 000 ₽</li>
+                        </ul>
+                    </div>
+                    <div class="price-col">
+                        <h4>Что влияет на цену</h4>
+                        <ul class="price-list">
+                            <li>Много ящиков, подъёмники, сложные механизмы/фурнитура</li>
+                            <li>Нестандартные размеры/углы/ниши, стыковки, обход коммуникаций</li>
+                            <li>Большие кухни / много модулей</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="price-note">
+                    * Все цены указаны за проектирование. Производство и материалы оплачиваются отдельно.
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <!-- Форма контакта -->
-  <section id="contact" class="section">
-    <h2>Оставьте заявку</h2>
-    <form action="send.php" method="POST">
-      <div class="form-group">
-        <input type="text" name="name" placeholder="Ваше имя" required>
-      </div>
-      <div class="form-group">
-        <input type="email" name="email" placeholder="Email" required>
-      </div>
-      <div class="form-group">
-        <textarea name="message" rows="5" placeholder="Описание проекта и размеры" required></textarea>
-      </div>
-      <button type="submit" class="btn">Отправить запрос</button>
-    </form>
-  </section>
+    <!-- Варианты работы -->
+    <section class="section" id="options">
+        <div class="container">
+            <h2>Как мы можем сотрудничать</h2>
+            <div class="options-grid">
+                <div class="option-card">
+                    <span class="badge">Вариант 1</span>
+                    <h3>Стыкую с производством</h3>
+                    <p>Я организую контакт с производством и передаю туда модель/данные. Для вас — без моих наценок на производство: вы оплачиваете его напрямую по их прайсу и закупаете фурнитуру для сборки самостоятельно по списку.</p>
+                </div>
+                <div class="option-card">
+                    <span class="badge">Вариант 2</span>
+                    <h3>Под ключ</h3>
+                    <p>Помимо модели я оформляю и размещаю заказ на производстве, заказываю распил/кромку, закупаю всю фурнитуру, контролирую комплектность. Вам остаётся только собрать (или обсудим сборку отдельно).</p>
+                </div>
+            </div>
+            <div style="margin-top: 30px; background: var(--light-accent); padding: 24px; border-radius: 30px;">
+                <p><strong>🧰 Сборка:</strong> по умолчанию силами покупателя. Если нужна сборка за доплату — можно обсудить отдельно (зависит от объёма и локации).</p>
+            </div>
+        </div>
+    </section>
 
-  <footer>
-    © 2026 Глеб Иванов — проектирование мебели по индивидуальным размерам
-  </footer>
+    <!-- Портфолио (замените картинки) -->
+    <section class="section" id="portfolio">
+        <div class="container">
+            <h2>Примеры работ</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-image" style="background-image: url('https://via.placeholder.com/600x400/eee5db/9b7b5e?text=Шкаф-купе');"></div>
+                    <div class="portfolio-info">
+                        <h3>Шкаф-купе в нишу</h3>
+                        <p>ЛДСП Egger, Hettich, 12 000 ₽</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-image" style="background-image: url('https://via.placeholder.com/600x400/eee5db/9b7b5e?text=Гардеробная');"></div>
+                    <div class="portfolio-info">
+                        <h3>Гардеробная комната</h3>
+                        <p>Индивидуальный проект, 18 000 ₽</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-image" style="background-image: url('https://via.placeholder.com/600x400/eee5db/9b7b5e?text=Кухня');"></div>
+                    <div class="portfolio-info">
+                        <h3>Кухня с островом</h3>
+                        <p>Сложный проект, 25 000 ₽</p>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px; color: #7a7670;">* Здесь будут ваши реальные фотографии</p>
+        </div>
+    </section>
 
+    <!-- Как заказать -->
+    <section class="section" id="order">
+        <div class="container">
+            <h2>Как заказать проект</h2>
+            <div class="order-steps">
+                <p>Напишите мне в сообщения (через форму ниже или на Avito) и укажите:</p>
+                <ol>
+                    <li>Что за мебель и где будет стоять (ниша/комната).</li>
+                    <li>Размеры (можно фото/эскиз/план).</li>
+                    <li>Наполнение (полки/ящики/штанги/техника и т.д.).</li>
+                </ol>
+                <p style="margin-top: 24px;">Я свяжусь с вами для уточнения деталей и расчёта стоимости.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="contact-info">
+                <h2>Свяжитесь со мной</h2>
+                <p style="margin-bottom: 30px;">Для расчёта и консультации — просто напишите</p>
+                <a href="mailto:gleb.ivanov@example.com" class="contact-email">gleb.ivanov@example.com</a>
+                <div class="contact-social">
+                    <p>Или найдите меня на <strong>Avito</strong> по объявлению "Проект мебели по вашим размерам на заказ"</p>
+                    <p style="margin-top: 20px;">📍 Москва / онлайн — работаю по всей России</p>
+                </div>
+                <div style="margin-top: 40px;">
+                    <a href="#" class="btn">Написать в WhatsApp</a>
+                    <a href="#" class="btn btn-outline" style="margin-left: 16px;">Telegram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Глеб Иванов — проектирование корпусной мебели. Все тексты и изображения являются примерами.</p>
+            <p style="margin-top: 10px;">Замените контактные данные и фото на свои.</p>
+        </div>
+    </footer>
 </body>
 </html>
