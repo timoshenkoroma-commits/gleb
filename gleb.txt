@@ -1,317 +1,183 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Глеб Иванов — Проектирование мебели на заказ в Москве</title>
-
-<meta name="description" content="Глеб Иванов — проектирование мебели по индивидуальным размерам. Кухни, шкафы, гардеробные. Москва. Бесплатная консультация и расчёт стоимости.">
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-<style>
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  font-family: 'Inter', sans-serif;
-  background: #111;
-  color: #f5f5f5;
-}
-
-section {
-  padding: 80px 20px;
-  max-width: 1200px;
-  margin: auto;
-}
-
-h1, h2, h3 { margin-bottom: 20px; }
-
-p { color: #cfcfcf; }
-
-.btn {
-  display: inline-block;
-  padding: 14px 28px;
-  background: #ffffff;
-  color: #111;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: 0.3s;
-}
-
-.btn:hover {
-  background: #ddd;
-}
-
-.dark-btn {
-  background: #333;
-  color: white;
-}
-
-.dark-btn:hover {
-  background: #555;
-}
-
-/* HERO */
-
-.hero {
-  height: 100vh;
-  background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
-              url('hero.jpg') center/cover;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.hero-content {
-  max-width: 800px;
-}
-
-.hero h1 {
-  font-size: 3rem;
-}
-
-.hero p {
-  font-size: 1.2rem;
-  margin-bottom: 30px;
-}
-
-/* GRID */
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 30px;
-}
-
-.card {
-  background: #1a1a1a;
-  padding: 25px;
-  border-radius: 8px;
-  transition: 0.3s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  background: #222;
-}
-
-.card img {
-  width: 100%;
-  border-radius: 6px;
-  margin-bottom: 15px;
-}
-
-/* FORM */
-
-input, textarea, select {
-  width: 100%;
-  padding: 12px;
-  margin-bottom: 15px;
-  background: #222;
-  border: 1px solid #333;
-  color: white;
-  border-radius: 4px;
-}
-
-/* TESTIMONIAL */
-
-.testimonial {
-  background: #1a1a1a;
-  padding: 25px;
-  border-radius: 8px;
-}
-
-/* FLOAT BUTTON */
-
-.float-btn {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: white;
-  color: black;
-  padding: 14px 20px;
-  border-radius: 50px;
-  font-weight: bold;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-  z-index: 1000;
-}
-
-/* CONTACT LINKS */
-
-.contacts a {
-  display: inline-block;
-  margin-right: 20px;
-  color: white;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-footer {
-  text-align: center;
-  padding: 40px 20px;
-  background: #0a0a0a;
-  font-size: 0.9rem;
-  color: #777;
-}
-
-/* ANIMATION */
-
-.fade {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: 1s;
-}
-
-.fade.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Глеб Иванов — Проектирование мебели на заказ</title>
+  <style>
+    /* СБОРНАЯ СТИЛИСТИКА */
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: #f8f8f8;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2.8rem;
+      margin: 0;
+    }
+    header p {
+      font-size: 1.2rem;
+      color: #555;
+    }
+    nav {
+      margin-top: 20px;
+    }
+    nav a {
+      margin: 0 12px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .hero {
+      background-image: url('hero-furniture.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      font-size: 2.4rem;
+    }
+    .section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .services, .portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 20px;
+      overflow: hidden;
+      transition: .3s ease;
+    }
+    .card:hover {
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    }
+    .card img {
+      width: 100%;
+      border-radius: 6px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #333;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 10px;
+      transition: .2s;
+    }
+    .btn:hover {
+      background: #555;
+    }
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: #f1f1f1;
+      margin-top: 40px;
+    }
+    /* Форма */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+  </style>
 </head>
 <body>
 
-<!-- HERO -->
-
-<section class="hero">
-  <div class="hero-content fade">
+  <!-- Шапка -->
+  <header>
     <h1>Глеб Иванов</h1>
-    <p>Проектирую мебель, которая идеально вписывается в ваше пространство.</p>
-    <a href="#calculator" class="btn">Рассчитать стоимость</a>
+    <p>Проектирование мебели по вашим размерам и планировке интерьера</p>
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <!-- Велкам (герой) -->
+  <div class="hero">
+    Я создаю мебель, которая идеально вписывается в ваш дом.
   </div>
-</section>
 
-<!-- ABOUT -->
-
-<section class="fade">
-  <h2>Обо мне</h2>
-  <p>
-    Я занимаюсь индивидуальным проектированием мебели в Москве.
-    Каждый проект создаётся под конкретное пространство, задачи и стиль клиента.
-    Без типовых решений — только продуманная эргономика и функциональность.
-  </p>
-</section>
-
-<!-- SERVICES -->
-
-<section class="fade">
-  <h2>Что я проектирую</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="kitchen.jpg">
-      <h3>Кухни</h3>
-      <p>Эргономичные решения под планировку и стиль интерьера.</p>
+  <!-- Услуги -->
+  <section id="services" class="section">
+    <h2>Что я делаю</h2>
+    <div class="services">
+      <div class="card">
+        <img src="service1.jpg" alt="Проект кухни">
+        <h3>Проект кухни</h3>
+        <p>Индивидуальные проекты кухонных гарнитуров — эргономично и стильно.</p>
+      </div>
+      <div class="card">
+        <img src="service2.jpg" alt="Шкафы и гардеробы">
+        <h3>Шкафы и гардеробы</h3>
+        <p>Оптимальные решения хранения с учётом ваших размеров.</p>
+      </div>
+      <div class="card">
+        <img src="service3.jpg" alt="Детали под заказ">
+        <h3>Детали под заказ</h3>
+        <p>От журнальных столиков до винных стеллажей — все детали под ваши задачи.</p>
+      </div>
     </div>
-    <div class="card">
-      <img src="wardrobe.jpg">
-      <h3>Шкафы и гардеробные</h3>
-      <p>Максимум хранения без потери эстетики.</p>
+  </section>
+
+  <!-- Портфолио -->
+  <section id="portfolio" class="section" style="background:#fafafa;">
+    <h2>Портфолио</h2>
+    <div class="portfolio">
+      <div class="card">
+        <img src="case1.jpg" alt="Проект 1">
+      </div>
+      <div class="card">
+        <img src="case2.jpg" alt="Проект 2">
+      </div>
+      <div class="card">
+        <img src="case3.jpg" alt="Проект 3">
+      </div>
     </div>
-    <div class="card">
-      <img src="custom.jpg">
-      <h3>Индивидуальные решения</h3>
-      <p>Мебель под сложные пространства и нестандартные задачи.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- PORTFOLIO -->
+  <!-- Форма контакта -->
+  <section id="contact" class="section">
+    <h2>Оставьте заявку</h2>
+    <form action="send.php" method="POST">
+      <div class="form-group">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+      </div>
+      <div class="form-group">
+        <input type="email" name="email" placeholder="Email" required>
+      </div>
+      <div class="form-group">
+        <textarea name="message" rows="5" placeholder="Описание проекта и размеры" required></textarea>
+      </div>
+      <button type="submit" class="btn">Отправить запрос</button>
+    </form>
+  </section>
 
-<section class="fade">
-  <h2>Кейсы</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="case1.jpg">
-      <p>Современная кухня в ЖК бизнес-класса</p>
-    </div>
-    <div class="card">
-      <img src="case2.jpg">
-      <p>Гардеробная система в частном доме</p>
-    </div>
-    <div class="card">
-      <img src="case3.jpg">
-      <p>Минималистичный шкаф-купе</p>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-
-<section class="fade">
-  <h2>Отзывы клиентов</h2>
-  <div class="grid">
-    <div class="testimonial">
-      <p>«Продуман каждый сантиметр. Реально удобная кухня.»</p>
-      <strong>— Анна, Москва</strong>
-    </div>
-    <div class="testimonial">
-      <p>«Сделал проект гардеробной — теперь всё идеально организовано.»</p>
-      <strong>— Дмитрий</strong>
-    </div>
-  </div>
-</section>
-
-<!-- CALCULATOR -->
-
-<section id="calculator" class="fade">
-  <h2>Расчёт стоимости проекта</h2>
-  <form>
-    <select required>
-      <option value="">Тип мебели</option>
-      <option>Кухня</option>
-      <option>Шкаф</option>
-      <option>Гардеробная</option>
-      <option>Другое</option>
-    </select>
-    <input type="text" placeholder="Примерные размеры (ШxВxГ)">
-    <input type="text" placeholder="Бюджет (примерно)">
-    <textarea placeholder="Опишите задачу"></textarea>
-    <button class="btn">Отправить запрос</button>
-  </form>
-</section>
-
-<!-- CONTACT -->
-
-<section class="fade">
-  <h2>Связаться со мной</h2>
-  <div class="contacts">
-    <a href="https://wa.me/79999999999">WhatsApp</a>
-    <a href="https://t.me/username">Telegram</a>
-    <a href="tel:+79999999999">Позвонить</a>
-  </div>
-</section>
-
-<footer>
-© 2026 Глеб Иванов — Проектирование мебели на заказ | Москва
-</footer>
-
-<a href="#calculator" class="float-btn">Обсудить проект</a>
-
-<script>
-const faders = document.querySelectorAll('.fade');
-
-const appearOptions = {
-  threshold: 0.3
-};
-
-const appearOnScroll = new IntersectionObserver(function(entries, observer){
-  entries.forEach(entry => {
-    if(!entry.isIntersecting) return;
-    entry.target.classList.add('visible');
-    observer.unobserve(entry.target);
-  });
-}, appearOptions);
-
-faders.forEach(fader => {
-  appearOnScroll.observe(fader);
-});
-</script>
+  <footer>
+    © 2026 Глеб Иванов — проектирование мебели по индивидуальным размерам
+  </footer>
 
 </body>
 </html>
